@@ -9,7 +9,7 @@
     const [items, setItems] = useState({});
 
     //each cart item has a unique key = vendorId_productId
-    const makeKey = (vendorId, productId) => `${vendorId}_{productId}`;
+    const makeKey = (vendorId, productId) => `${vendorId}_${productId}`;
 
     const addItem = useCallback((vendor, product) => {
         const k = makeKey(vendor.id, product.id);
@@ -70,7 +70,7 @@
         }
         acc[item.vendorId].items.push(item);
         return acc;
-    }, []);
+    }, {});
 
     return (
         <CartContext.Provider value={{

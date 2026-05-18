@@ -3,11 +3,11 @@
 
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { createBottomNavigator } from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { COLORS, FON_SIZE } from '../constants/theme';
+import { COLORS, FONT_SIZE } from '../constants/theme';
 import { useCart } from '../context/CartContext';
 
 //importing all the screens
@@ -24,7 +24,7 @@ import MenuScreen from '../screens/customer/MenuScreen';
 import PromotionsScreen from '../screens/customer/PromotionsScreen';
 
 const tab = createBottomTabNavigator();
-
+const Stack = createStackNavigator();
 //Home tab
 function HomeStack() {
     return(
@@ -43,7 +43,7 @@ function CartStack() {
     return(
         <Stack.Navigator screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Cart" component={CartScreen} />
-            <Stack.Screen name="Checkout" component={CheckOutScreen} />
+            <Stack.Screen name="Checkout" component={CheckoutScreen} />
             <Stack.Screen name="OrderSuccess" component={OrderSuccessScreen} />
         </Stack.Navigator>
     );
@@ -58,7 +58,13 @@ function OrdersStack() {
         </Stack.Navigator>
     );
 }
-
+function ProfileStack() {
+    return (
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Orders" component={ProfileScreen} />
+        </Stack.Navigator>
+    );
+}
 //Custom bottom tab bar
 function CustomTabBar({ state, navigation }) {
     const insets = useSafeAreaInsets();
@@ -121,7 +127,7 @@ function CustomTabBar({ state, navigation }) {
                             fontSize: FONT_SIZE.xs,
                             marginTop: 3,
                             color: focused ? COLORS.primary : COLORS.textMuted,
-                            fontweight: focused ? '600' : '400'
+                            fontWeight: focused ? '600' : '400'
                         }}>
                             {tab.label}
                         </Text>
@@ -145,14 +151,14 @@ function CustomTabBar({ state, navigation }) {
 //Main tabs
 export default function MainNavigator() {
     return( 
-        <Tab.Navigator
+        <tab.Navigator
             tabBar={(props) => <CustomTabBar {...props} />}
             screenOptions={{ headerShown: false }}
         >
-            <Tab.Screen name="HomeTab" component={HomeStack} />
-            <Tab.Screen name="CartTab" component={CartStack} />
-            <Tab.Screen name="OrdersTab" component={OrdersStack} />
-            <Tab.Screen name="ProfileTab" component={ProfileStack} />
-        </Tab.Navigator>    
+            <tab.Screen name="HomeTab" component={HomeStack} />
+            <tab.Screen name="CartTab" component={CartStack} />
+            <tab.Screen name="OrdersTab" component={OrdersStack} />
+            <tab.Screen name="ProfileTab" component={ProfileStack} />
+        </tab.Navigator>    
     );
 }
